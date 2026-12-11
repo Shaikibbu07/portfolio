@@ -8,6 +8,8 @@
   <meta property="og:title" content="Shaik Ibraheem — Java &amp; Full-Stack Engineer">
   <meta property="og:description" content="Computer Science Undergraduate • Java &amp; Backend Developer • Full-Stack Engineer">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shaikibbu07.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3ESI%3Ctspan fill='%23ff4d2e'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -15,7 +17,7 @@
 </head>
 <body>
 
-  <!-- Scroll spacer — creates the scrollable height -->
+  <!-- Scroll spacer -->
   <div id="scroll-spacer"></div>
 
   <!-- Three.js canvas -->
@@ -40,7 +42,7 @@
 
   <!-- Navigation -->
   <nav id="nav">
-    <div class="nav-logo">SI<em>.</em></div>
+    <a href="#" class="nav-logo" data-section="hero" data-cursor="TOP">SI<em>.</em></a>
     <ul class="nav-links">
       <li><a href="#" data-section="about">About</a></li>
       <li><a href="#" data-section="skills">Skills</a></li>
@@ -49,15 +51,26 @@
       <li><a href="#" data-section="contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <button id="cmd-btn" data-cursor="CMD+K">⌘K</button>
-      <button id="theme-btn" data-cursor="THEME">☀</button>
+      <button id="cmd-btn" data-cursor="CMD+K" aria-label="Open command palette">⌘K</button>
+      <button id="theme-btn" data-cursor="THEME" aria-label="Toggle color theme">☀</button>
     </div>
   </nav>
+
+  <!-- Floating section rail -->
+  <aside id="section-rail" aria-label="Section progress">
+    <button class="rail-dot active" data-section="hero" data-cursor="HERO" aria-label="Hero"><span>Hero</span></button>
+    <button class="rail-dot" data-section="about" data-cursor="ABOUT" aria-label="About"><span>About</span></button>
+    <button class="rail-dot" data-section="skills" data-cursor="SKILLS" aria-label="Skills"><span>Skills</span></button>
+    <button class="rail-dot" data-section="projects" data-cursor="WORK" aria-label="Work"><span>Work</span></button>
+    <button class="rail-dot" data-section="experience" data-cursor="EXP" aria-label="Experience"><span>Experience</span></button>
+    <button class="rail-dot" data-section="contact" data-cursor="CONTACT" aria-label="Contact"><span>Contact</span></button>
+  </aside>
 
   <!-- Status bar -->
   <div id="status">
     <span id="status-section">HERO</span>
-    <span id="status-pct">0.00%</span>
+    <span class="status-hint">SCROLL · PRESS ⌘K FOR COMMANDS</span>
+    <span id="status-pct">0.0%</span>
   </div>
 
   <!-- Scroll cue -->
@@ -75,6 +88,7 @@
     <div class="inner">
       <div class="hero-grid">
         <div class="hero-copy">
+          <div class="hero-badge"><span class="pulse-dot"></span>OPEN TO SDE INTERNSHIPS · HYDERABAD, IN</div>
           <div class="hero-greeting" id="hero-greeting">Good evening, welcome.</div>
           <h1 class="hero-name" id="hero-title">
             <span class="line"><span>SHAIK</span></span>
@@ -83,30 +97,30 @@
           <div class="hero-role">Computer Science Undergraduate • Java &amp; Backend Developer • Full-Stack Engineer</div>
           <div class="hero-type"><span id="typewriter"></span><span class="cursor-blink"></span></div>
           <div class="hero-actions interactive">
-            <a class="primary" href="resume.pdf" download data-cursor="OPEN">
+            <a class="primary" href="resume.pdf" download data-cursor="RESUME">
               Resume ↓
             </a>
-            <a href="https://github.com/Shaikibbu07" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <a href="https://github.com/Shaikibbu07" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB">
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/ibraheem-shaik-914930317/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <a href="https://www.linkedin.com/in/ibraheem-shaik-914930317/" target="_blank" rel="noopener noreferrer" data-cursor="LINKEDIN">
               LinkedIn
             </a>
-            <a href="https://leetcode.com/u/ibbu07_x-dev/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <a href="https://leetcode.com/u/ibbu07_x-dev/" target="_blank" rel="noopener noreferrer" data-cursor="LEETCODE">
               LeetCode
             </a>
-            <a href="#contact" data-section="contact" data-cursor="SEND">
-              Let's Talk
+            <a href="#projects" data-section="projects" data-cursor="WORK">
+              Explore Work →
             </a>
           </div>
         </div>
-        <div class="hero-photo-wrap">
-          <div class="hero-photo-ring">
+        <div class="hero-photo-wrap interactive">
+          <div class="hero-photo-ring" id="hero-photo-ring">
             <div class="hero-photo-frame">
               <img class="hero-photo" src="profile.jpg" alt="Shaik Ibraheem">
             </div>
           </div>
-          <div class="hero-photo-tag">&lt;/Developer&gt;</div>
+          <div class="hero-photo-tag">&lt;/Java · Full-Stack&gt;</div>
         </div>
       </div>
     </div>
@@ -114,7 +128,7 @@
 
   <!-- MARQUEE -->
   <div class="layer" id="layer-marquee">
-    <div class="marquee-wrap">
+    <div class="marquee-wrap interactive">
       <div class="marquee-track">
         <span>Java 17</span><span>Spring Boot 3</span><span>React 18</span><span>TypeScript</span>
         <span>PostgreSQL</span><span>FastAPI</span><span>Python</span><span>MySQL</span>
@@ -128,16 +142,21 @@
 
   <!-- ABOUT -->
   <div class="layer" id="layer-about">
-    <div class="inner" style="overflow-y:auto; max-height:84vh;">
+    <div class="inner inner-scroll">
       <div class="about-grid">
         <div>
           <div class="eyebrow">About</div>
           <h2 class="section-heading">Java Backend &amp; Full-Stack Engineer.</h2>
           <p class="about-text">I'm Shaik Ibraheem, a Computer Science undergraduate at Vardhaman College of Engineering (2028 batch, CGPA 8.80/10) specializing in Java, Spring Boot, and Full-Stack Web Engineering.</p>
           <p class="about-text">Experienced in building modular RESTful backends with PostgreSQL / MySQL, JWT authentication, and React / TypeScript frontends, alongside FastAPI and ML-driven cybersecurity systems.</p>
-          <p class="about-text">I've solved 1000+ algorithmic problems across competitive platforms and am currently seeking Software Development Engineer (SDE) internship opportunities.</p>
+          <p class="about-text">I've solved 1000+ algorithmic problems across competitive platforms and am seeking Software Development Engineer (SDE) internship opportunities.</p>
+          <div class="about-highlights interactive">
+            <span class="about-pill">SIH 2026 Finalist (NTRO)</span>
+            <span class="about-pill">TECH HORIZON 2.0 Runner-Up</span>
+            <span class="about-pill">Flipkart GRiD 8.0 R2</span>
+          </div>
         </div>
-        <div class="stats-grid" id="stats-grid">
+        <div class="stats-grid interactive" id="stats-grid">
           <div class="stat"><div class="stat-num"><span class="counter" data-target="1000">0</span><span class="plus">+</span></div><div class="stat-label">Algorithmic Problems</div></div>
           <div class="stat"><div class="stat-num"><span class="counter" data-target="4">0</span><span class="plus">+</span></div><div class="stat-label">Flagship Systems</div></div>
           <div class="stat"><div class="stat-num"><span class="counter" data-target="7">0</span><span class="plus">+</span></div><div class="stat-label">Certifications</div></div>
@@ -149,10 +168,10 @@
 
   <!-- SKILLS -->
   <div class="layer" id="layer-skills">
-    <div class="inner" style="overflow-y:auto; max-height:84vh; padding-top:12px; padding-bottom:24px;">
+    <div class="inner inner-scroll">
       <div class="eyebrow">Skills</div>
-      <h2 class="section-heading" style="margin-bottom:24px">Technical Arsenal</h2>
-      <div class="skills-grid" id="skills-grid">
+      <h2 class="section-heading" style="margin-bottom:22px">Technical Arsenal</h2>
+      <div class="skills-grid interactive" id="skills-grid">
         <div class="skill-group"><h4>Languages</h4>
           <div class="skill-item"><span class="name">Java (17)</span><span class="pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div>
           <div class="skill-item"><span class="name">SQL</span><span class="pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
@@ -196,55 +215,69 @@
 
   <!-- PROJECTS -->
   <div class="layer" id="layer-projects" style="align-items:stretch;">
-    <div class="inner" style="position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:5vh;">
-      <div class="projects-title" style="position:absolute; top:5vh; left:clamp(20px,5vw,64px);">SELECTED WORK</div>
-
-      <div class="project-card p1" id="proj-0">
-        <div class="project-num">01</div>
-        <div class="project-info interactive">
-          <h3>HireFlow — Enterprise Recruitment Platform</h3>
-          <p>Modular-monolith hiring lifecycle platform built with Spring Boot 3.2, React 18, TypeScript, and PostgreSQL 16 — featuring a strict 6-stage Finite State Machine (FSM), dual-layer JWT role &amp; resource-ownership authorization, and @Async non-blocking notifications.</p>
-          <div class="project-tags"><span>Java 17</span><span>Spring Boot 3</span><span>Spring Security</span><span>JWT</span><span>React 18</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span></div>
-          <div class="project-links">
-            <a class="project-link" href="https://shaikibbu07.github.io/HireFlow/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">Launch Live Demo →</a>
-            <a class="project-link" href="https://github.com/Shaikibbu07/HireFlow" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">View on GitHub →</a>
-          </div>
+    <div class="inner" style="display:flex; flex-direction:column; height:100%; padding-bottom:24px;">
+      <div class="projects-header interactive">
+        <div class="projects-title">SELECTED WORK</div>
+        <div class="project-switcher" role="tablist" aria-label="Switch project">
+          <button class="proj-tab active" data-proj="0" data-cursor="VIEW">01 · HireFlow</button>
+          <button class="proj-tab" data-proj="1" data-cursor="VIEW">02 · CyberGuard AI</button>
+          <button class="proj-tab" data-proj="2" data-cursor="VIEW">03 · GMV-DF</button>
+          <button class="proj-tab" data-proj="3" data-cursor="VIEW">04 · TV7ibbu</button>
         </div>
       </div>
 
-      <div class="project-card p2" id="proj-1">
-        <div class="project-num">02</div>
-        <div class="project-info interactive">
-          <h3>CyberGuard AI — Phishing URL Detection &amp; Threat Correlation</h3>
-          <p>Real-time 26-dimensional lexical &amp; Shannon-entropy feature extractor and 6-classifier ML pipeline (scikit-learn) with XAI feature risk attribution, adversarial perturbation testing, and a Temporal Knowledge Graph attack correlation engine via FastAPI &amp; a 5-tab SOC dashboard.</p>
-          <div class="project-tags"><span>Python</span><span>FastAPI</span><span>Scikit-learn</span><span>Knowledge Graphs</span><span>Docker</span></div>
-          <div class="project-links">
-            <a class="project-link" href="https://github.com/Shaikibbu07/phishing-url-detection" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">View on GitHub →</a>
+      <div class="project-stage">
+        <div class="project-card p1" id="proj-0">
+          <div class="project-num">01</div>
+          <div class="project-info interactive">
+            <span class="project-kicker">Full-Stack · Modular Monolith</span>
+            <h3>HireFlow — Enterprise Recruitment Platform</h3>
+            <p>Full-stack hiring lifecycle platform architected as a modular monolith with Spring Boot 3.2, React 18, TypeScript, and PostgreSQL 16 — featuring a strict 6-stage Finite State Machine (FSM), dual-layer JWT role &amp; resource-ownership authorization, and @Async non-blocking notifications.</p>
+            <div class="project-tags"><span>Java 17</span><span>Spring Boot 3</span><span>Spring Security</span><span>JWT</span><span>React 18</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://shaikibbu07.github.io/HireFlow/" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">Launch Live Demo →</a>
+              <a class="project-link" href="https://github.com/Shaikibbu07/HireFlow" target="_blank" rel="noopener noreferrer" data-cursor="CODE">View on GitHub →</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="project-card p3" id="proj-2">
-        <div class="project-num">03</div>
-        <div class="project-info interactive">
-          <h3>GMV-DF — Dark Web De-Anonymization Framework</h3>
-          <p>Multi-vector cyber threat intelligence platform for NTRO (SIH 2026 Finalist — SIH26151) correlating Tor/I2P onion telemetry, PGP key hashes, and cross-chain cryptocurrency flows with interactive graph visualization and forensic entity pipelines.</p>
-          <div class="project-tags"><span>React 18</span><span>FastAPI</span><span>Python</span><span>Graph Analytics</span><span>SIH 2026 Finalist</span></div>
-          <div class="project-links">
-            <a class="project-link" href="https://shaikibbu07.github.io/dark-web-deanon/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">Launch Live Demo →</a>
-            <a class="project-link" href="https://github.com/Shaikibbu07/dark-web-deanon" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">View on GitHub →</a>
+        <div class="project-card p2" id="proj-1">
+          <div class="project-num">02</div>
+          <div class="project-info interactive">
+            <span class="project-kicker">AI / Cybersecurity · SOC Pipeline</span>
+            <h3>CyberGuard AI — Phishing URL Detection &amp; Threat Correlation</h3>
+            <p>Real-time 26-dimensional lexical &amp; Shannon-entropy feature extractor and 6-classifier ML pipeline (scikit-learn) with XAI feature risk attribution, adversarial perturbation testing, and a Temporal Knowledge Graph attack correlation engine via FastAPI &amp; a 5-tab SOC dashboard.</p>
+            <div class="project-tags"><span>Python</span><span>FastAPI</span><span>Scikit-learn</span><span>Knowledge Graphs</span><span>Docker</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/Shaikibbu07/phishing-url-detection" target="_blank" rel="noopener noreferrer" data-cursor="CODE">View on GitHub →</a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="project-card p4" id="proj-3">
-        <div class="project-num">04</div>
-        <div class="project-info interactive">
-          <h3>TV7ibbu — Full-Stack News Portal</h3>
-          <p>MVC web publication platform engineered with Spring Boot, Spring Data JPA / Hibernate, Thymeleaf, and MySQL featuring category filtering, full-text search, and dynamic article management.</p>
-          <div class="project-tags"><span>Java 17</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>Thymeleaf</span><span>MySQL</span><span>HTML5 / CSS3</span></div>
-          <div class="project-links">
-            <a class="project-link" href="https://github.com/Shaikibbu07/News-Portal-SpringBoot" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">View on GitHub →</a>
+        <div class="project-card p3" id="proj-2">
+          <div class="project-num">03</div>
+          <div class="project-info interactive">
+            <span class="project-kicker">NTRO · SIH 2026 Finalist</span>
+            <h3>GMV-DF — Dark Web De-Anonymization Framework</h3>
+            <p>Multi-vector cyber threat intelligence platform for NTRO (SIH 2026 Finalist — SIH26151) correlating Tor/I2P onion telemetry, PGP key hashes, and cross-chain cryptocurrency flows with interactive graph visualization and forensic entity pipelines.</p>
+            <div class="project-tags"><span>React 18</span><span>FastAPI</span><span>Python</span><span>Graph Analytics</span><span>SIH 2026 Finalist</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://shaikibbu07.github.io/dark-web-deanon/" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">Launch Live Demo →</a>
+              <a class="project-link" href="https://github.com/Shaikibbu07/dark-web-deanon" target="_blank" rel="noopener noreferrer" data-cursor="CODE">View on GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card p4" id="proj-3">
+          <div class="project-num">04</div>
+          <div class="project-info interactive">
+            <span class="project-kicker">Java MVC · Publication Platform</span>
+            <h3>TV7ibbu — Full-Stack News Portal</h3>
+            <p>MVC web publication platform engineered with Spring Boot, Spring Data JPA / Hibernate, Thymeleaf, and MySQL featuring category filtering, full-text search, and dynamic article management.</p>
+            <div class="project-tags"><span>Java 17</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>Thymeleaf</span><span>MySQL</span><span>HTML5 / CSS3</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/Shaikibbu07/News-Portal-SpringBoot" target="_blank" rel="noopener noreferrer" data-cursor="CODE">View on GitHub →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -253,44 +286,55 @@
 
   <!-- EXPERIENCE, EDUCATION, ACHIEVEMENTS & CERTIFICATIONS -->
   <div class="layer" id="layer-experience">
-    <div class="inner" style="overflow-y:auto; max-height:84vh; padding-top:16px; padding-bottom:32px;">
-      <div class="eyebrow">Internship Experience</div>
-      <h2 class="section-heading">Experience &amp; Education</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="tl-date">1 Month</div>
-          <div class="tl-body">
-            <h3>Web Development Intern</h3>
-            <div class="meta">Infosybyte</div>
-            <p>Built a responsive personal portfolio website, developed full-stack web features integrating frontend UI components with backend services and APIs, and executed debugging, functional testing, and iterative code refinements.</p>
-          </div>
+    <div class="inner inner-scroll">
+      <div class="exp-header interactive">
+        <div>
+          <div class="eyebrow">Background</div>
+          <h2 class="section-heading" style="margin-bottom:0">Experience &amp; Credentials</h2>
         </div>
-        <div class="timeline-item">
-          <div class="tl-date">2024 — 2028</div>
-          <div class="tl-body">
-            <h3>B.Tech. in Computer Science and Engineering</h3>
-            <div class="meta">Vardhaman College of Engineering · CGPA: 8.80 / 10</div>
-            <p>Core focus on Data Structures &amp; Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks.</p>
-          </div>
+        <div class="exp-tabs" role="tablist" aria-label="Credential categories">
+          <button class="exp-tab active" data-tab="timeline" data-cursor="TAB">Experience &amp; Education</button>
+          <button class="exp-tab" data-tab="achievements" data-cursor="TAB">Achievements (4)</button>
+          <button class="exp-tab" data-tab="certifications" data-cursor="TAB">Certifications (7)</button>
         </div>
-        <div class="timeline-item">
-          <div class="tl-date">Intermediate (MPC)</div>
-          <div class="tl-body">
-            <h3>Sri Gayatri Junior College</h3>
-            <div class="meta">Score: 950 / 1000</div>
+      </div>
+
+      <div class="exp-panel active" data-panel="timeline">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-date">1 Month · Internship</div>
+            <div class="tl-body">
+              <h3>Web Development Intern</h3>
+              <div class="meta">Infosybyte</div>
+              <p>Built a responsive personal portfolio website, developed full-stack web features integrating frontend UI components with backend services and APIs, and executed debugging, functional testing, and iterative code refinements.</p>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="tl-date">SSC / Class X</div>
-          <div class="tl-body">
-            <h3>TS Model School</h3>
-            <div class="meta">GPA: 10.0 / 10</div>
+          <div class="timeline-item">
+            <div class="tl-date">2024 — 2028</div>
+            <div class="tl-body">
+              <h3>B.Tech. in Computer Science and Engineering</h3>
+              <div class="meta">Vardhaman College of Engineering · CGPA: 8.80 / 10</div>
+              <p>Core focus on Data Structures &amp; Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">Intermediate (MPC)</div>
+            <div class="tl-body">
+              <h3>Sri Gayatri Junior College</h3>
+              <div class="meta">Score: 950 / 1000</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">SSC / Class X</div>
+            <div class="tl-body">
+              <h3>TS Model School</h3>
+              <div class="meta">GPA: 10.0 / 10</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:40px">
-        <div class="eyebrow">Achievements</div>
+      <div class="exp-panel interactive" data-panel="achievements">
         <div class="achv-grid">
           <div class="achv"><div class="num">01</div><h4>Smart India Hackathon (SIH) 2026 Finalist</h4><p>Selected finalist for NTRO problem statement SIH26151 (Dark Web Threat Intelligence).</p></div>
           <div class="achv"><div class="num">02</div><h4>Runner-Up — TECH HORIZON 2.0</h4><p>Secured 2nd place at the National Level Hackathon (2026).</p></div>
@@ -299,16 +343,15 @@
         </div>
       </div>
 
-      <div style="margin-top:40px">
-        <div class="eyebrow">Certifications</div>
+      <div class="exp-panel interactive" data-panel="certifications">
         <div class="cert-grid">
-          <div class="cert-item"><h4>The Java Language</h4><p>Coursera (LearnQuest) · Oct 2025</p></div>
-          <div class="cert-item"><h4>Introduction to Java on Azure</h4><p>Microsoft Learn · Jan 2026</p></div>
-          <div class="cert-item"><h4>Query &amp; Modify Data with Transact-SQL</h4><p>Microsoft Learn · Jan 2026</p></div>
-          <div class="cert-item"><h4>Machine Learning with Python (ML0101EN)</h4><p>IBM / Cognitive Class · Feb 2025</p></div>
-          <div class="cert-item"><h4>Introduction to Cybersecurity</h4><p>Cisco Networking Academy · Feb 2025</p></div>
-          <div class="cert-item"><h4>Java Bootcamp</h4><p>LetsUpgrade (NSDC / GDG) · 2025</p></div>
-          <div class="cert-item"><h4>C Programming Course</h4><p>Infosys Springboard · May 2025</p></div>
+          <div class="cert-item"><div class="issuer">Coursera · LearnQuest</div><h4>The Java Language</h4><p>Oct 2025</p></div>
+          <div class="cert-item"><div class="issuer">Microsoft Learn</div><h4>Introduction to Java on Azure</h4><p>Jan 2026</p></div>
+          <div class="cert-item"><div class="issuer">Microsoft Learn</div><h4>Query &amp; Modify Data with Transact-SQL</h4><p>Jan 2026</p></div>
+          <div class="cert-item"><div class="issuer">IBM · Cognitive Class</div><h4>Machine Learning with Python (ML0101EN)</h4><p>Feb 2025</p></div>
+          <div class="cert-item"><div class="issuer">Cisco Networking Academy</div><h4>Introduction to Cybersecurity</h4><p>Feb 2025</p></div>
+          <div class="cert-item"><div class="issuer">LetsUpgrade · NSDC / GDG</div><h4>Java Bootcamp</h4><p>2025</p></div>
+          <div class="cert-item"><div class="issuer">Infosys Springboard</div><h4>C Programming Course</h4><p>May 2025</p></div>
         </div>
       </div>
     </div>
@@ -316,27 +359,30 @@
 
   <!-- CONTACT -->
   <div class="layer" id="layer-contact">
-    <div class="inner" style="overflow-y:auto; max-height:84vh; padding-top:16px; padding-bottom:24px;">
+    <div class="inner inner-scroll">
       <div class="contact-title">
         <span class="filled">LET'S</span><br>BUILD<br>SOMETHING
       </div>
-      <a class="contact-email interactive" href="mailto:shaikibbu548@gmail.com" data-cursor="SEND">shaikibbu548@gmail.com</a>
+      <div class="contact-direct interactive">
+        <a class="contact-email" href="mailto:shaikibbu548@gmail.com" data-cursor="SEND">shaikibbu548@gmail.com</a>
+        <button type="button" class="copy-btn" id="copy-email-btn" data-cursor="COPY">Copy email</button>
+      </div>
       <div class="contact-meta interactive">
         <a href="tel:+917995528750" data-cursor="CALL">+91-7995528750</a> · Hyderabad, Telangana
       </div>
       <form class="contact-form interactive" id="contact-form">
-        <input type="text" placeholder="Name" required>
-        <input type="email" placeholder="Email" required>
-        <textarea placeholder="Message" required></textarea>
-        <button type="submit" data-cursor="SEND">Send message</button>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Message" required></textarea>
+        <button type="submit" data-cursor="SEND">Compose Email →</button>
       </form>
       <div class="contact-socials interactive">
         <a href="https://github.com/Shaikibbu07" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub</a>
         <a href="https://www.linkedin.com/in/ibraheem-shaik-914930317/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">LinkedIn</a>
         <a href="https://leetcode.com/u/ibbu07_x-dev/" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">LeetCode</a>
-        <a href="mailto:shaikibbu548@gmail.com" data-cursor="SEND">Email</a>
+        <a href="resume.pdf" download data-cursor="PDF">Resume</a>
       </div>
-      <div class="contact-footer">© 2026 Shaik Ibraheem · Built with code</div>
+      <div class="contact-footer">© 2026 Shaik Ibraheem · Built with Three.js &amp; Vanilla JS</div>
     </div>
   </div>
 
@@ -345,7 +391,7 @@
     <div class="cmd-box">
       <div class="cmd-search">
         <span style="color:var(--muted)">⌘</span>
-        <input type="text" id="cmd-input" placeholder="Type a command..." autocomplete="off">
+        <input type="text" id="cmd-input" placeholder="Type a command or project..." autocomplete="off">
       </div>
       <div class="cmd-list" id="cmd-list"></div>
     </div>
