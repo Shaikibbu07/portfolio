@@ -1,6 +1,8 @@
 # 🚀 Shaik Ibraheem — Developer Portfolio
 
-A modern, immersive portfolio showcasing my journey as a **Full Stack Developer** and **AI Enthusiast**. The website features cinematic animations, an interactive 3D environment powered by Three.js, and a smooth user experience inspired by premium web experiences.
+A modern, immersive portfolio showcasing my journey as a **Java & Backend Developer** and **Full-Stack Engineer**. The website features cinematic animations, an interactive 3D environment powered by Three.js, and a smooth user experience.
+
+Live at: https://shaikibbu07.github.io/portfolio/
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
@@ -134,6 +136,10 @@ http://localhost:8080
 **LinkedIn**
 
 👉 https://www.linkedin.com/in/ibraheem-shaik-914930317/
+
+**LeetCode**
+
+👉 https://leetcode.com/u/ibbu07_x-dev/
 
 **Email**
 

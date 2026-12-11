@@ -58,11 +58,11 @@ document.getElementById('hero-greeting').textContent =
 
 /* ═══════════ TYPEWRITER ═══════════ */
 const phrases = [
-  'Building scalable backend systems.',
-  'Developing REST APIs with Spring Boot.',
-  'Solving DSA problems every day.',
-  'Learning. Building. Improving.',
-  'Future Software Engineer.'
+  'Building modular REST backends with Spring Boot.',
+  'Crafting React 18 & TypeScript frontends.',
+  'Engineering FastAPI & ML cybersecurity systems.',
+  'Solved 1000+ algorithmic problems.',
+  'Seeking SDE internship opportunities.'
 ];
 let pi = 0, ci = 0, deleting = false;
 const twEl = document.getElementById('typewriter');
@@ -314,7 +314,7 @@ function frame() {
       } else if (key === 'experience') {
         const items = sec.el.querySelectorAll('.timeline-item');
         items.forEach((item, i) => {
-          if (lp > 0.15 + i * 0.12) item.classList.add('show');
+          if (lp > 0.04 + i * 0.06) item.classList.add('show');
         });
       } else if (key === 'contact') {
         transform = `translateY(${(1-fadeIn)*60}px)`;
@@ -387,7 +387,7 @@ themeBtn.addEventListener('click', () => {
 const cmdEl = document.getElementById('cmd');
 const cmdInput = document.getElementById('cmd-input');
 const cmdList = document.getElementById('cmd-list');
-const commands = [
+const COMMANDS = [
   { label: 'Go to About', key: '↵', action: () => navTo('about') },
   { label: 'Go to Skills', key: '↵', action: () => navTo('skills') },
   { label: 'Go to Projects', key: '↵', action: () => navTo('projects') },
@@ -400,8 +400,7 @@ const commands = [
 
   { label: 'Open LinkedIn', key: '↗', action: () => window.open('https://www.linkedin.com/in/ibraheem-shaik-914930317/', '_blank') },
 
-  // Replace with your actual LeetCode profile
-  { label: 'Open LeetCode', key: '↗', action: () => window.open('https://leetcode.com/', '_blank') },
+  { label: 'Open LeetCode', key: '↗', action: () => window.open('https://leetcode.com/u/ibbu07_x-dev/', '_blank') },
 
   { label: 'Send Email', key: '✉', action: () => window.location.href = 'mailto:shaikibbu548@gmail.com' },
 
